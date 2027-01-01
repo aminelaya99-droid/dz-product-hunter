@@ -39,7 +39,7 @@ that sets `X-Forwarded-Proto`.
 
 ## Ads data
 
-Ads are added in «إدارة الإعلانات», by hand or from a JSON/CSV export. Accepted column names are in `hunter/ad_import.py`.
+Ads are added in «إدارة الإعلانات», by hand, from a JSON/CSV export, or by pasting a copied Meta Ad Library page (`hunter/ad_paste.py`). Accepted column names are in `hunter/ad_import.py`.
 Nothing is collected automatically yet: Meta's public Ad Library API does not return commercial ads that ran only in
 Algeria, and TikTok's Creative Center does not cover Algeria.
 

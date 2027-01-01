@@ -14,9 +14,9 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from . import scoring
-from .ad_import import AdFileError, import_ads
-from .forms import AdFileForm, AdForm, CalcForm, ImportForm, PickForm, ProductForm, RatesForm, SignupForm
+from . import ad_paste, scoring
+from .ad_import import AdFileError, import_ads, save_ads
+from .forms import AdFileForm, AdForm, AdPasteForm, CalcForm, ImportForm, PickForm, ProductForm, RatesForm, SignupForm
 from .importer import WorkbookError, import_workbook
 from .models import Ad, Campaign, Evaluation, Merchant, Pick, Product, Store
 
@@ -164,13 +164,9 @@ def product(request, pk):
         return redirect("product", pk=pk)
     if form.errors and pick:
         pick.refresh_from_db()
-    ad_library = "https://www.facebook.com/ads/library/?" + urlencode({
-        "active_status": "active", "ad_type": "all", "country": "DZ",
-        "q": item.name, "search_type": "keyword_unordered",
-    })
     return render(request, "hunter/product.html", {
         "item": Evaluation(item, request.merchant.rates, pick), "form": form,
-        "ad_library": ad_library, "campaigns": Campaign.group(item.ads.all()), "rates": request.merchant.rates,
+        "campaigns": Campaign.group(item.ads.all()), "rates": request.merchant.rates,
     })
 
 
@@ -242,6 +238,26 @@ def panel_ads(request):
     return render(request, "hunter/panel_ads.html", {
         "form": form, "errors": errors[:50], "error_count": len(errors),
         "ads": latest[:100], "total": latest.count(),
+    })
+
+
+@staff_required
+def panel_ads_paste(request):
+    form = AdPasteForm(request.POST or None)
+    errors = []
+    if request.method == "POST" and form.is_valid():
+        rows, errors = ad_paste.parse(form.cleaned_data["text"])
+        if rows or errors:
+            created, updated, refused = save_ads(rows)
+            errors += refused
+            messages.success(request, f"زدنا {created} إعلان، وبدّلنا {updated}.")
+            if not errors:
+                return redirect("panel_ads_paste")
+        else:
+            form.add_error("text", "ما لقينا حتى إعلان في هذا النص. لازم تنسخ الصفحة كاملة تاع مكتبة الإعلانات.")
+    return render(request, "hunter/panel_ads_paste.html", {
+        "form": form, "errors": errors[:50], "error_count": len(errors),
+        "products": Product.objects.all(),
     })
 
 

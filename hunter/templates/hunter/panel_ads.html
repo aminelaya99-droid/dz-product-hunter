@@ -2,6 +2,7 @@
 {% block title %}إدارة الإعلانات{% endblock %}
 {% block content %}
 <h1>إدارة الإعلانات</h1>
+<div class="card"><h2>دخّل الإعلانات باطل من مكتبة الإعلانات</h2><p class="muted">افتح الصفحة، انسخها كاملة، ولصقها هنا. المنصة تخرّج الإعلانات وحدها.</p><a class="button" href="{% url 'panel_ads_paste' %}">لصق صفحة</a></div>
 <div class="cols">
 <form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}<h2>دخّل ملف إعلانات</h2>
 <p class="muted">الإعلان اللي كاين من قبل يتجدد تاريخو وما يتعاودش.</p>{% include "hunter/_fields.html" %}<button>دخّل الملف</button></form>

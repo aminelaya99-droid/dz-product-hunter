@@ -34,30 +34,36 @@ class AdFileError(Exception):
 
 def import_ads(file):
     """Create or refresh ads. Returns (created, updated, [row errors])."""
-    created = updated = 0
-    errors = []
+    rows, errors = [], []
     for number, row in enumerate(_rows(file), start=1):
         try:
             if not isinstance(row, dict):
                 raise ValueError
-            data = _normalize(row)
-            ad = Ad.objects.filter(
-                platform=data["platform"], external_id=data["external_id"]
-            ).first()
-            is_new = ad is None
-            if is_new:
-                ad = Ad(**data)
-            else:
-                # An older export must not move an ad back in time.
-                data["last_seen"] = max(data["last_seen"], ad.last_seen)
-                for field, value in data.items():
-                    setattr(ad, field, value)
-            ad.full_clean(exclude=["product"])
-        except ValidationError as e:
-            errors.append(f"الإعلان {number}: " + "، ".join(e.messages))
-            continue
+            rows.append(_normalize(row))
         except (ValueError, TypeError, OverflowError, OSError):
             errors.append(f"الإعلان {number}: ناقص الرقم ولا التاريخ ولا الشكل غالط")
+    created, updated, refused = save_ads(rows)
+    return created, updated, errors + refused
+
+
+def save_ads(rows):
+    """Save normalized ads, matching existing ones by platform and ID."""
+    created = updated = 0
+    errors = []
+    for data in rows:
+        key = {"platform": data["platform"], "external_id": data["external_id"]}
+        ad = Ad.objects.filter(**key).first() or Ad(**key)
+        is_new = ad.pk is None
+        last_seen = ad.last_seen
+        for field, value in data.items():
+            setattr(ad, field, value)
+        if last_seen:
+            # An older export must not move an ad back in time.
+            ad.last_seen = max(last_seen, ad.last_seen)
+        try:
+            ad.full_clean(exclude=["product"])
+        except ValidationError as e:
+            errors.append(f"الإعلان {ad.external_id}: " + "، ".join(e.messages))
             continue
         if ad.product is None:
             ad.product = ad.match_product()

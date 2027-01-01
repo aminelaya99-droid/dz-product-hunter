@@ -1,6 +1,6 @@
 import datetime
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -100,6 +100,15 @@ class Product(models.Model):
     def __str__(self):
         return self.name
 
+    @property
+    def ad_library_url(self):
+        """Meta's public page with every active Algerian ad for this product."""
+        return "https://www.facebook.com/ads/library/?" + urlencode({
+            "active_status": "active", "ad_type": "all", "country": "DZ",
+            "q": re.split("[,،]", self.keywords)[0].strip() or self.name,
+            "search_type": "keyword_unordered",
+        })
+
 
 class Ad(models.Model):
     """One ad seen running in Algeria."""
@@ -117,6 +126,7 @@ class Ad(models.Model):
     landing_url = models.URLField("رابط صفحة البيع", max_length=2000, blank=True)
     started = models.DateField("بدا نهار")
     last_seen = models.DateField("آخر مرة شفناه خدام")
+    copies = models.PositiveSmallIntegerField("عدد النسخ", default=1, validators=[MinValueValidator(1)])
     product = models.ForeignKey(
         Product, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="المنتج",
         related_name="ads",
@@ -152,7 +162,7 @@ class Campaign:
     def __init__(self, ads):
         self.ads = ads
         self.ad = ads[0]
-        self.copies = len(ads)
+        self.copies = sum(a.copies for a in ads)
         self.started = min(a.started for a in ads)
         self.last_seen = max(a.last_seen for a in ads)
         self.days = max((a.last_seen - a.started).days for a in ads)

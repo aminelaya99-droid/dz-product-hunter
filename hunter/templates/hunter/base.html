@@ -19,7 +19,7 @@
     <a href="{% url 'rates' %}" {% if here == 'rates' %}aria-current="page"{% endif %}>أرقامي</a>
     {% if user.is_staff %}
     <a href="{% url 'panel_merchants' %}" {% if here == 'panel_merchants' %}aria-current="page"{% endif %}>التجار</a>
-    <a href="{% url 'panel_ads' %}" {% if here == 'panel_ads' or here == 'panel_ad' or here == 'panel_ad_new' %}aria-current="page"{% endif %}>إدارة الإعلانات</a>
+    <a href="{% url 'panel_ads' %}" {% if here == 'panel_ads' or here == 'panel_ads_paste' or here == 'panel_ad' or here == 'panel_ad_new' %}aria-current="page"{% endif %}>إدارة الإعلانات</a>
     <a href="{% url 'panel_products' %}" {% if 'panel_product' in here %}aria-current="page"{% endif %}>إدارة المنتجات</a>
     {% endif %}
   </nav>

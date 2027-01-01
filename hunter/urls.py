@@ -28,6 +28,7 @@ urlpatterns = [
         views.panel_merchant_action, name="panel_merchant_action",
     ),
     path("panel/ads/", views.panel_ads, name="panel_ads"),
+    path("panel/ads/paste/", views.panel_ads_paste, name="panel_ads_paste"),
     path("panel/ads/new/", views.panel_ad, name="panel_ad_new"),
     path("panel/ads/<int:pk>/", views.panel_ad, name="panel_ad"),
     path("panel/products/", views.panel_products, name="panel_products"),

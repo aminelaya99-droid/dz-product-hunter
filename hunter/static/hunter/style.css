@@ -45,3 +45,4 @@ th,td{text-align:start;padding:.6rem .9rem;border-bottom:1px solid var(--line);w
 .camp{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:start}.camp p{margin:0;overflow-wrap:anywhere}.camp .days{text-align:center}.camp .days b{display:block;font-size:1.4rem;line-height:1.1}.camp .meta{grid-column:1/-1}
 .list .camp{padding:.9rem 1rem}.strong{background:var(--ready-bg);color:var(--ready);border-color:transparent}.scaling{background:var(--ok-bg);color:var(--ok);border-color:transparent}
 .pages{display:flex;gap:1rem;justify-content:center;align-items:center;margin-top:1rem}
+.links{columns:2 240px;margin:0;padding-inline-start:1.2rem}.links li{margin-bottom:.4rem}

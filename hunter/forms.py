@@ -131,6 +131,12 @@ class AdForm(forms.ModelForm):
         return data
 
 
+class AdPasteForm(forms.Form):
+    text = forms.CharField(
+        label="لصق الصفحة هنا", max_length=2_000_000, widget=forms.Textarea(attrs={"rows": 8})
+    )
+
+
 class AdFileForm(forms.Form):
     file = forms.FileField(
         label="ملف JSON ولا CSV", widget=forms.FileInput(attrs={"accept": ".json,.csv"})

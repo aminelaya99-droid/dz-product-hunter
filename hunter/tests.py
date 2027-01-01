@@ -1,3 +1,4 @@
+import datetime
 import io
 import json
 from datetime import timedelta
@@ -206,3 +207,60 @@ class AppTests(TestCase):
         self.assertEqual(Ad.objects.get().external_id, "99")
         r = self.client.post(reverse("panel_ad", args=[Ad.objects.get().pk]), {**data, "started": "2027-01-01"})
         self.assertTrue(r.context["form"].errors["started"])
+
+    def test_paste_from_ad_library_in_three_languages(self):
+        make_product()
+        text = """Filters
+Active
+Library ID: 1738436031128565
+Started running on Dec 1, 2026
+Platforms
+3 ads use this creative and text
+See summary details
+Shop A
+Sponsored
+نشافة بسومة هايلة
+المكتبة تاعنا 00213550123456
+0:00 / 0:30
+SHOP-A.COM
+نشافة
+Shop now
+Inactive
+Library ID: 1738436031128566
+Dec 1, 2026 - Dec 9, 2026
+Shop B
+Sponsored
+Montre
+Actif
+ID dans la bibliothèque : 1738436031128567
+Début de diffusion le 15 août 2026
+Boutique
+Sponsorisé
+Lampe
+\u200fنشط
+معرف المكتبة: ١٧٣٨٤٣٦٠٣١١٢٨٥٦٨
+بدأ العرض في ٣ كانون الأول ٢٠٢٦
+متجر
+مُموَّل
+ساعة
+Active
+Library ID: 1738436031128569
+Shop without a date
+Sponsored
+"""
+        self.client.force_login(self.admin)
+        r = self.client.post(reverse("panel_ads_paste"), {"text": text})
+        self.assertEqual(r.context["error_count"], 1)
+        today = timezone.localdate()
+        d = datetime.date
+        self.assertEqual(
+            list(Ad.objects.order_by("external_id").values_list("page_name", "started", "last_seen", "copies")),
+            [("Shop A", d(2026, 12, 1), today, 3), ("Shop B", d(2026, 12, 1), d(2026, 12, 9), 1),
+             ("Boutique", d(2026, 8, 15), today, 1), ("متجر", d(2026, 12, 3), today, 1)],
+        )
+        first = Ad.objects.get(page_name="Shop A")
+        self.assertEqual((first.title, first.landing_url, first.product.name), ("نشافة", "https://shop-a.com", "نشافة"))
+        self.client.post(reverse("panel_ads_paste"), {"text": text})
+        self.assertEqual(Ad.objects.count(), 4)
+        r = self.client.post(reverse("panel_ads_paste"), {"text": "hello"})
+        self.assertTrue(r.context["form"].errors)

@@ -11,7 +11,7 @@
 {% for label, got, full in item.breakdown %}<div class="bar"><span>{{ label }}</span><meter min="0" max="{{ full }}" value="{{ got }}">{{ got }}</meter><bdi class="num">{{ got }}/{{ full }}</bdi></div>{% endfor %}
 <p class="muted">النقطة تقدير يعاونك تختار، ماشي ضمان بلي المنتج يتباع.</p></section>
 <section class="card"><h2>القرار تاعك</h2>
-<p><a class="button quiet" href="{{ ad_library }}" target="_blank" rel="noopener">شوف المنافسين في مكتبة الإعلانات</a></p>
+<p><a class="button quiet" href="{{ item.product.ad_library_url }}" target="_blank" rel="noopener">شوف المنافسين في مكتبة الإعلانات</a></p>
 <form method="post">{% csrf_token %}{% include "hunter/_fields.html" %}<button>سجّل</button></form></section>
 {% if campaigns %}<section class="card"><h2>إعلانات هذا المنتج في الجزائر</h2><ul class="plain">{% for c in campaigns|slice:":10" %}<li>{% include "hunter/_campaign.html" %}</li>{% endfor %}</ul></section>{% endif %}
 <section class="card"><h2>على المنتج</h2><dl class="info">
