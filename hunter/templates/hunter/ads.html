@@ -1,0 +1,19 @@
+{% extends "hunter/base.html" %}
+{% block title %}الإعلانات{% endblock %}
+{% block content %}
+<h1>إعلانات فايسبوك وتيك توك في الجزائر</h1>
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="حوّس بالمنتج ولا الصفحة" aria-label="حوّس بالمنتج ولا الصفحة">
+  <select name="platform" aria-label="المنصة"><option value="">فايسبوك وتيك توك</option>{% for k, v in platforms %}<option value="{{ k }}"{% if k == platform %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <select name="signal" aria-label="الإشارة"><option value="">كل الإعلانات</option>{% for k, v in signals %}<option value="{{ k }}"{% if k == signal %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  {% if store %}<input type="hidden" name="store" value="{{ store }}">{% endif %}
+  <button>طبّق</button>
+</form>
+{% if store %}<p>إعلانات <strong>{{ store }}</strong> برك. <a href="{% url 'ads' %}">شوف الكل</a></p>{% endif %}
+{% if page.object_list %}
+<p class="muted">{{ page.paginator.count }} من {{ total }} إعلان شفناهم في آخر {{ recent_days }} يوم. الإعلان اللي يطوّل غالبا راه يبيع، بصح ماشي دليل أكيد.</p>
+<ul class="list">{% for c in page %}<li>{% include "hunter/_campaign.html" %}</li>{% endfor %}</ul>
+{% if page.has_other_pages %}<p class="pages">{% if page.has_previous %}<a href="?{{ params }}&amp;page={{ page.previous_page_number }}">اللي قبل</a>{% endif %}<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?{{ params }}&amp;page={{ page.next_page_number }}">اللي بعد</a>{% endif %}</p>{% endif %}
+{% elif total %}<p class="empty">ما كاش إعلان بهذا الفلتر. <a href="{% url 'ads' %}">نحّي الفلتر</a></p>
+{% else %}<p class="empty">مازال ما كاش إعلانات. {% if user.is_staff %}<a href="{% url 'panel_ads' %}">زيد الإعلانات</a>{% else %}<a href="{% url 'products' %}">شوف المنتجات</a>{% endif %}</p>{% endif %}
+{% endblock %}

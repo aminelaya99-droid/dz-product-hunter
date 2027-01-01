@@ -1,0 +1,11 @@
+{% extends "hunter/base.html" %}
+{% block title %}الدخول{% endblock %}{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>ادخل لحسابك</h1>
+<form method="post" class="card">{% csrf_token %}
+{% include "hunter/_fields.html" %}
+<input type="hidden" name="next" value="{{ next }}">
+<button>دخول</button>
+</form>
+<p>ما عندكش حساب؟ <a href="{% url 'signup' %}">افتح حساب</a></p>
+{% endblock %}

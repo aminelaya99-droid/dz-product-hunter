@@ -1,0 +1,13 @@
+{% extends "hunter/base.html" %}
+{% block title %}في انتظار التفعيل{% endblock %}{% block width %}narrow{% endblock %}
+{% block content %}
+{% if merchant.active_until %}
+<h1>الاشتراك تاعك كمل</h1>
+<p>كمل نهار <bdi>{{ merchant.active_until|date:"d/m/Y" }}</bdi>. أرقامك وقراراتك باقيين محفوظين، ويرجعو كي يتجدد الاشتراك.</p>
+{% else %}
+<h1>حسابك تفتح، باقي التفعيل</h1>
+<p>كي يتفعّل الاشتراك تاعك، الإعلانات، المنتجات والحاسبة يبانو هنا.</p>
+{% endif %}
+<p>الحساب: <bdi>{{ user.username }}</bdi></p>
+<p><a class="button" href="{% url 'ads' %}">شوف إذا تفعّل</a></p>
+{% endblock %}

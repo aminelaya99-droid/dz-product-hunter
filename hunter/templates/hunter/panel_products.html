@@ -1,0 +1,15 @@
+{% extends "hunter/base.html" %}{% load money %}
+{% block title %}إدارة المنتجات{% endblock %}
+{% block content %}
+<h1>إدارة المنتجات</h1>
+<div class="cols">
+<form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}<h2>دخّل من Excel</h2>
+<p class="muted">ملف تحليل الموردين، الورقة «أفضل 20 منتج». المنتج اللي اسمو كاين يتبدل وما يتعاودش.</p>
+{% include "hunter/_fields.html" %}<button>دخّل الملف</button></form>
+<div class="card"><h2>زيد منتج وحدو</h2><p class="muted">اكتب السعر والنقاط بيدك.</p><a class="button" href="{% url 'panel_product_new' %}">منتج جديد</a></div>
+</div>
+{% if errors %}<div class="card"><h2>سطور ما دخلوش</h2><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+{% if products %}<div class="scroll"><table><thead><tr><th>المنتج</th><th>المورد</th><th>الجملة</th><th>البيع</th><th>الحالة</th></tr></thead><tbody>
+{% for p in products %}<tr><td><a href="{% url 'panel_product' p.id %}">{{ p.name }}</a></td><td><bdi>{{ p.supplier }}</bdi></td><td>{{ p.wholesale|da }}</td><td>{{ p.sell_price|da }}</td><td>{% if p.published %}يبان{% else %}مخبي{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

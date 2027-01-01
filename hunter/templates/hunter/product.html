@@ -1,0 +1,29 @@
+{% extends "hunter/base.html" %}{% load money %}
+{% block title %}{{ item.product.name }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'products' %}">كل المنتجات</a></p>
+<div class="head"><span class="score big {{ item.verdict }}"><b>{{ item.score }}</b><small>/100</small></span>
+<div><h1>{{ item.product.name }}</h1><span class="tag {{ item.verdict }}">{{ item.verdict_label }}</span></div></div>
+<div class="cols">
+<section class="card"><h2>الربح في قطعة</h2>{% include "hunter/_profit.html" with r=item.profit %}{% include "hunter/_costs.html" %}</section>
+{% if item.bundle %}<section class="card"><h2>الربح في زوج</h2>{% include "hunter/_profit.html" with r=item.bundle %}</section>{% endif %}
+<section class="card"><h2>علاش هذه النقطة</h2>
+{% for label, got, full in item.breakdown %}<div class="bar"><span>{{ label }}</span><meter min="0" max="{{ full }}" value="{{ got }}">{{ got }}</meter><bdi class="num">{{ got }}/{{ full }}</bdi></div>{% endfor %}
+<p class="muted">النقطة تقدير يعاونك تختار، ماشي ضمان بلي المنتج يتباع.</p></section>
+<section class="card"><h2>القرار تاعك</h2>
+<p><a class="button quiet" href="{{ item.product.ad_library_url }}" target="_blank" rel="noopener">شوف المنافسين في مكتبة الإعلانات</a></p>
+<form method="post">{% csrf_token %}{% include "hunter/_fields.html" %}<button>سجّل</button></form></section>
+{% if campaigns %}<section class="card"><h2>إعلانات هذا المنتج في الجزائر</h2><ul class="plain">{% for c in campaigns|slice:":10" %}<li>{% include "hunter/_campaign.html" %}</li>{% endfor %}</ul></section>{% endif %}
+<section class="card"><h2>على المنتج</h2><dl class="info">
+{% with p=item.product %}
+{% if p.supplier %}<dt>المورد</dt><dd>{% if p.source_url %}<a href="{{ p.source_url }}" target="_blank" rel="noopener"><bdi>{{ p.supplier }}</bdi></a>{% else %}<bdi>{{ p.supplier }}</bdi>{% endif %}</dd>{% endif %}
+{% if p.other_suppliers %}<dt>موردين آخرين</dt><dd>{{ p.other_suppliers }}</dd>{% endif %}
+{% if p.competitor_pages is not None %}<dt>صفحات منافسة</dt><dd>{{ p.competitor_pages }}</dd>{% endif %}
+{% if p.competitors %}<dt>أبرز المنافسين</dt><dd>{{ p.competitors }}</dd>{% endif %}
+{% if p.angle %}<dt>زاوية الإعلان</dt><dd>{{ p.angle }}</dd>{% endif %}
+{% if p.audience %}<dt>الجمهور</dt><dd>{{ p.audience }}</dd>{% endif %}
+<dt>آخر تحديث</dt><dd><bdi>{{ p.updated_at|date:"d/m/Y" }}</bdi></dd>
+{% endwith %}</dl>
+<p class="muted">عيّط للمورد وتأكد من السعر قبل ما تشري.</p></section>
+</div>
+{% endblock %}

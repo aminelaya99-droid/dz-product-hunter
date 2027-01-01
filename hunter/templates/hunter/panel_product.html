@@ -1,0 +1,7 @@
+{% extends "hunter/base.html" %}
+{% block title %}{{ product.name|default:"منتج جديد" }}{% endblock %}{% block width %}medium{% endblock %}
+{% block content %}
+<p><a href="{% url 'panel_products' %}">إدارة المنتجات</a></p>
+<h1>{{ product.name|default:"منتج جديد" }}</h1>
+<form method="post" class="card grid">{% csrf_token %}{% include "hunter/_fields.html" %}<button>سجّل المنتج</button></form>
+{% endblock %}

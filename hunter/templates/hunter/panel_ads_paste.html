@@ -1,0 +1,16 @@
+{% extends "hunter/base.html" %}
+{% block title %}لصق الإعلانات{% endblock %}{% block width %}medium{% endblock %}
+{% block content %}
+<p><a href="{% url 'panel_ads' %}">إدارة الإعلانات</a></p>
+<h1>دخّل الإعلانات من مكتبة فايسبوك</h1>
+<div class="card"><ol>
+<li>اضغط على منتج لتحت، تتفتح مكتبة الإعلانات على الجزائر.</li>
+<li>اهبط في الصفحة حتى يبانو الإعلانات اللي تحب.</li>
+<li>اضغط <bdi>Ctrl+A</bdi> ومن بعد <bdi>Ctrl+C</bdi>.</li>
+<li>ارجع هنا، الصق بـ <bdi>Ctrl+V</bdi>، واضغط "دخّل الإعلانات".</li></ol></div>
+<form method="post" class="card">{% csrf_token %}{% include "hunter/_fields.html" %}<button>دخّل الإعلانات</button></form>
+{% if errors %}<div class="card"><h2>{{ error_count }} إعلان ما دخلوش</h2><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<div class="card"><h2>افتح البحث تاع منتج</h2>
+{% if products %}<ul class="links">{% for p in products %}<li><a href="{{ p.ad_library_url }}" target="_blank" rel="noopener">{{ p.name }}</a></li>{% endfor %}</ul>
+{% else %}<p class="muted">زيد المنتجات باش يبانو هنا، ولا افتح <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=DZ" target="_blank" rel="noopener">مكتبة الإعلانات</a>.</p>{% endif %}</div>
+{% endblock %}

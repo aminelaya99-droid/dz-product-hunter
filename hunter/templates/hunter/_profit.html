@@ -1,0 +1,11 @@
+{% load money %}
+<dl class="sums">
+  <div><dt>سعر البيع</dt><dd>{{ r.sell|da }}</dd></div>
+  <div><dt>السلعة</dt><dd>{{ r.product_cost|da }}</dd></div>
+  <div><dt>المصاريف لكل طلبية موصّلة</dt><dd>{{ r.costs|da }}</dd></div>
+  <div class="total"><dt>الربح الصافي</dt><dd class="{% if r.net < 0 %}bad{% endif %}">{{ r.net|da }}</dd></div>
+  <div><dt>الهامش</dt><dd class="{% if r.weak %}bad{% endif %}">{{ r.margin_pct|pct }}</dd></div>
+  <div><dt>سعر التعادل</dt><dd>{{ r.break_even|da }}</dd></div>
+  <div><dt>أقصى تكلفة إشهار للطلبية بلا خسارة</dt><dd>{{ r.max_cpa_usd|usd }}</dd></div>
+</dl>
+{% if r.weak %}<p class="warn">الهامش تحت 20%، يعني ضعيف بزاف باش تجربو بهذا السعر.</p>{% endif %}
