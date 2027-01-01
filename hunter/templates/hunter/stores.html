@@ -1,0 +1,12 @@
+{% extends "hunter/base.html" %}
+{% block title %}المتاجر{% endblock %}
+{% block content %}
+<h1>المتاجر اللي تعلن في الجزائر</h1>
+<form class="filters" method="get"><input type="search" name="q" value="{{ query }}" placeholder="اسم الصفحة ولا الموقع" aria-label="اسم الصفحة ولا الموقع"><button>حوّس</button></form>
+{% if page.object_list %}<div class="scroll"><table><thead><tr><th>الصفحة</th><th>المنصة</th><th>إعلانات مختلفة</th><th>مع النسخ</th><th>أطول إعلان</th><th>موقع البيع</th></tr></thead><tbody>
+{% for s in page %}<tr><td><a href="{% url 'ads' %}?store={{ s.name|urlencode:'' }}&amp;platform={{ s.platform }}">{{ s.name }}</a></td><td>{{ s.platform_label }}</td><td>{{ s.campaigns }}</td><td>{{ s.ads }}</td><td>{{ s.days }} يوم</td><td><bdi>{{ s.sites|slice:":2"|join:", " }}</bdi></td></tr>{% endfor %}
+</tbody></table></div>
+{% if page.has_other_pages %}<p class="pages">{% if page.has_previous %}<a href="?{{ params }}&amp;page={{ page.previous_page_number }}">اللي قبل</a>{% endif %}<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?{{ params }}&amp;page={{ page.next_page_number }}">اللي بعد</a>{% endif %}</p>{% endif %}
+{% elif total %}<p class="empty">ما كاش متجر بهذا الاسم.</p>
+{% else %}<p class="empty">المتاجر يبانو هنا كي يدخلو الإعلانات.</p>{% endif %}
+{% endblock %}

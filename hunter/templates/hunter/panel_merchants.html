@@ -1,0 +1,17 @@
+{% extends "hunter/base.html" %}
+{% block title %}التجار{% endblock %}
+{% block content %}
+<h1>التجار</h1>
+{% if merchants %}
+<div class="scroll"><table><thead><tr><th>المتجر</th><th>الهاتف</th><th>تسجّل</th><th>الاشتراك</th><th></th></tr></thead><tbody>
+{% for m in merchants %}<tr>
+<td>{{ m.store_name|default:"بلا اسم" }}</td><td><bdi>{{ m.user.username }}</bdi></td><td><bdi>{{ m.created_at|date:"d/m/Y" }}</bdi></td>
+<td>{% if m.is_active %}<span class="tag ready">مفعّل حتى <bdi>{{ m.active_until|date:"d/m/Y" }}</bdi></span>{% elif m.active_until %}<span class="tag no">كمل <bdi>{{ m.active_until|date:"d/m/Y" }}</bdi></span>{% else %}<span class="tag">ماشي مفعّل</span>{% endif %}</td>
+<td class="acts">
+<form method="post" action="{% url 'panel_merchant_action' m.id 'extend' %}">{% csrf_token %}<button>{% if m.is_active %}زيد 30 يوم{% else %}فعّل 30 يوم{% endif %}</button></form>
+{% if m.is_active %}<form method="post" action="{% url 'panel_merchant_action' m.id 'stop' %}">{% csrf_token %}<button class="quiet">وقّف</button></form>{% endif %}
+<form method="post" action="{% url 'panel_merchant_action' m.id 'password' %}">{% csrf_token %}<button class="quiet">كلمة سر جديدة</button></form>
+</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">مازال ما تسجّل حتى تاجر. ابعثلهم رابط <a href="{% url 'signup' %}">فتح الحساب</a>.</p>{% endif %}
+{% endblock %}

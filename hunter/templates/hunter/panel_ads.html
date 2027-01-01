@@ -1,0 +1,14 @@
+{% extends "hunter/base.html" %}
+{% block title %}إدارة الإعلانات{% endblock %}
+{% block content %}
+<h1>إدارة الإعلانات</h1>
+<div class="cols">
+<form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}<h2>دخّل ملف إعلانات</h2>
+<p class="muted">الإعلان اللي كاين من قبل يتجدد تاريخو وما يتعاودش.</p>{% include "hunter/_fields.html" %}<button>دخّل الملف</button></form>
+<div class="card"><h2>زيد إعلان وحدو</h2><p class="muted">شفت إعلان في تيك توك ولا فايسبوك؟ حط الرابط تاعو والتاريخ.</p><a class="button" href="{% url 'panel_ad_new' %}">إعلان جديد</a></div>
+</div>
+{% if errors %}<div class="card"><h2>{{ error_count }} إعلان ما دخلوش</h2><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+{% if ads %}<p class="muted">{{ total }} إعلان. هنا آخر 100.</p><div class="scroll"><table><thead><tr><th>الإعلان</th><th>الصفحة</th><th>المنصة</th><th>بدا</th><th>المنتج</th></tr></thead><tbody>
+{% for a in ads %}<tr><td><a href="{% url 'panel_ad' a.id %}">{{ a.title|default:a.text|default:"بلا عنوان"|truncatechars:70 }}</a></td><td>{{ a.page_name }}</td><td>{{ a.get_platform_display }}</td><td><bdi>{{ a.started|date:"d/m/Y" }}</bdi></td><td>{{ a.product.name|default:"ماشي مربوط" }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

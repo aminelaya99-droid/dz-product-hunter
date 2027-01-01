@@ -1,0 +1,26 @@
+{% extends "hunter/base.html" %}{% load money %}
+{% block content %}
+<h1>المنتجات</h1>
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="حوّس بالاسم" aria-label="حوّس بالاسم">
+  <select name="verdict" aria-label="النتيجة"><option value="">كل النتائج</option>{% for k, v in verdicts %}<option value="{{ k }}"{% if k == verdict %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <select name="status" aria-label="القرار تاعك"><option value="">كل القرارات</option>{% for k, v in statuses %}<option value="{{ k }}"{% if k == status %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <select name="sort" aria-label="الترتيب"><option value="score">حسب النقطة</option><option value="profit"{% if sort == 'profit' %} selected{% endif %}>حسب الربح</option></select>
+  <button>طبّق</button>
+</form>
+{% if items %}
+<p class="muted">{{ items|length }} من {{ total }} منتج. الأرباح محسوبة بـ<a href="{% url 'rates' %}">أرقامك</a>.</p>
+<ul class="list">
+{% for i in items %}
+<li><a class="row" href="{% url 'product' i.product.id %}">
+  <span class="score {{ i.verdict }}"><b>{{ i.score }}</b><small>/100</small></span>
+  <span class="what"><strong>{{ i.product.name }}</strong>
+    <span class="muted">جملة {{ i.product.wholesale|da }} · بيع {{ i.sell|da }}</span></span>
+  <span class="gain"><strong class="{% if i.profit.net < 0 %}bad{% endif %}">{{ i.profit.net|da }}</strong><span class="muted">ربح · هامش {{ i.profit.margin_pct|pct }}</span></span>
+  <span class="tags"><span class="tag {{ i.verdict }}">{{ i.verdict_label }}</span>{% if i.pick.status %}<span class="tag">{{ i.pick.get_status_display }}</span>{% endif %}</span>
+</a></li>
+{% endfor %}
+</ul>
+{% elif total %}<p class="empty">ما كاش منتج بهذا الفلتر. <a href="{% url 'products' %}">نحّي الفلتر</a></p>
+{% else %}<p class="empty">مازال ما كاش منتجات.{% if user.is_staff %} <a href="{% url 'panel_products' %}">زيد المنتجات</a>{% endif %}</p>{% endif %}
+{% endblock %}

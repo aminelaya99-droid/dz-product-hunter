@@ -1,0 +1,11 @@
+{% extends "hunter/base.html" %}
+{% block title %}الحاسبة{% endblock %}
+{% block content %}
+<h1>حاسبة الربح</h1>
+<div class="cols">
+<form method="get" class="card">{% include "hunter/_fields.html" %}<button>احسب</button></form>
+<section class="card"><h2>النتيجة</h2>
+{% if result %}{% include "hunter/_profit.html" with r=result %}{% else %}<p class="muted">اكتب سعر الجملة وسعر البيع، والربح يبان هنا.</p>{% endif %}
+{% include "hunter/_costs.html" %}</section>
+</div>
+{% endblock %}

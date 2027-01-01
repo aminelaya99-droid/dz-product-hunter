@@ -1,0 +1,35 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ar-DZ" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}المنتجات{% endblock %} · DZ Product Hunter</title>
+<link rel="stylesheet" href="{% static 'hunter/style.css' %}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{% url 'ads' %}"><bdi>DZ Product Hunter</bdi></a>
+  {% if user.is_authenticated %}
+  {% with here=request.resolver_match.url_name %}
+  <nav>
+    <a href="{% url 'ads' %}" {% if here == 'ads' %}aria-current="page"{% endif %}>الإعلانات</a>
+    <a href="{% url 'stores' %}" {% if here == 'stores' %}aria-current="page"{% endif %}>المتاجر</a>
+    <a href="{% url 'products' %}" {% if here == 'products' or here == 'product' %}aria-current="page"{% endif %}>المنتجات</a>
+    <a href="{% url 'calculator' %}" {% if here == 'calculator' %}aria-current="page"{% endif %}>الحاسبة</a>
+    <a href="{% url 'rates' %}" {% if here == 'rates' %}aria-current="page"{% endif %}>أرقامي</a>
+    {% if user.is_staff %}
+    <a href="{% url 'panel_merchants' %}" {% if here == 'panel_merchants' %}aria-current="page"{% endif %}>التجار</a>
+    <a href="{% url 'panel_ads' %}" {% if here == 'panel_ads' or here == 'panel_ad' or here == 'panel_ad_new' %}aria-current="page"{% endif %}>إدارة الإعلانات</a>
+    <a href="{% url 'panel_products' %}" {% if 'panel_product' in here %}aria-current="page"{% endif %}>إدارة المنتجات</a>
+    {% endif %}
+  </nav>
+  {% endwith %}
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">خروج</button></form>
+  {% endif %}
+</header>
+<main class="{% block width %}{% endblock %}">
+{% for m in messages %}<p class="notice" role="status">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

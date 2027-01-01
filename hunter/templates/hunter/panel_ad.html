@@ -1,0 +1,7 @@
+{% extends "hunter/base.html" %}
+{% block title %}إعلان{% endblock %}{% block width %}medium{% endblock %}
+{% block content %}
+<p><a href="{% url 'panel_ads' %}">إدارة الإعلانات</a></p>
+<h1>{% if ad %}بدّل الإعلان{% else %}إعلان جديد{% endif %}</h1>
+<form method="post" class="card grid">{% csrf_token %}{% include "hunter/_fields.html" %}<button>سجّل الإعلان</button></form>
+{% endblock %}

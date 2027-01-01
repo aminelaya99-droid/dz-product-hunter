@@ -1,0 +1,11 @@
+{% load money %}
+<details><summary>منين جات المصاريف؟</summary>
+<dl class="sums">
+  <div><dt>الإشهار</dt><dd>{{ rates.ads|da }}</dd></div>
+  <div><dt>التأكيد</dt><dd>{{ rates.confirmation|da }}</dd></div>
+  <div><dt>الروتور</dt><dd>{{ rates.returns|da }}</dd></div>
+  <div><dt>التغليف</dt><dd>{{ rates.packaging|da }}</dd></div>
+  {% if rates.other_cost %}<div><dt>مصاريف أخرى</dt><dd>{{ rates.other_cost|da }}</dd></div>{% endif %}
+</dl>
+<p class="muted">بتأكيد {{ rates.confirm_pct|pct }} وتوصيل {{ rates.deliver_pct|pct }}. <a href="{% url 'rates' %}">بدّل الأرقام</a></p>
+</details>

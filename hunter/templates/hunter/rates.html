@@ -1,0 +1,7 @@
+{% extends "hunter/base.html" %}
+{% block title %}أرقامي{% endblock %}{% block width %}medium{% endblock %}
+{% block content %}
+<h1>أرقامي</h1>
+<p>حط الأرقام الحقيقية تاعك. الربح والنقطة تاع كل منتج يتحسبو بيهم، وما يشوفهم حتى تاجر آخر.</p>
+<form method="post" class="card grid">{% csrf_token %}{% include "hunter/_fields.html" %}<button>سجّل الأرقام</button></form>
+{% endblock %}

@@ -1,0 +1,8 @@
+<div class="camp">
+<div><strong>{{ c.ad.page_name }}</strong><p>{{ c.ad.title|default:c.ad.text|truncatechars:160 }}</p></div>
+<div class="days"><b class="num">{{ c.days }}</b><small>يوم</small></div>
+<p class="meta muted"><span class="tag {{ c.signal }}">{{ c.signal_label }}</span> <span class="tag">{{ c.ad.get_platform_display }}</span>
+{% if c.copies > 1 %}{{ c.copies }} نسخ · {% endif %}بدا <bdi>{{ c.started|date:"d/m/Y" }}</bdi> · شفناه خدام <bdi>{{ c.last_seen|date:"d/m/Y" }}</bdi>
+· <a href="{{ c.ad.url }}" target="_blank" rel="noopener">شوف الإعلان</a>{% if c.ad.landing_url %} · <a href="{{ c.ad.landing_url }}" target="_blank" rel="noopener nofollow">صفحة البيع</a>{% endif %}
+{% if c.ad.product.published and not item %} · <a href="{% url 'product' c.ad.product.id %}">الربح تاع {{ c.ad.product.name }}</a>{% endif %}</p>
+</div>
